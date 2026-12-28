@@ -116,7 +116,8 @@ async function callOpenAI(prompt) {
             messages: [
                 { role: 'system', content: prompt }
             ],
-            max_completion_tokens: 2000,
+            // 10問分の選択肢と解説を返せるよう余裕を持たせる
+            max_completion_tokens: 6000,
             response_format: { type: "json_object" }
         })
     });

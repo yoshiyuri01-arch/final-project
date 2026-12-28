@@ -4,7 +4,61 @@
 .catalog-card { padding: 34px; }
 .catalog-intro { color: #aeb5d7; margin-bottom: 22px; }
 .search-label { display: block; color: #d9ddf5; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
-.space-card .object-search { display: block; width: 100%; padding: 13px 15px; font-size: 16px; }
+.catalog-search { margin-bottom: 2px; }
+.search-control { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 50px; gap: 9px; }
+.space-card .object-search { display: block; width: auto; min-width: 0; padding: 13px 15px; font-size: 16px; }
+.search-submit {
+    display: grid;
+    place-items: center;
+    color: #171735;
+    background: linear-gradient(120deg, #ffe08a, #ffc96b);
+    border: 0;
+    border-radius: 9px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(255, 198, 93, .15);
+    transition: background .18s ease, transform .18s ease;
+}
+.search-submit:hover { background: linear-gradient(120deg, #ffe9ac, #ffd17d); transform: translateY(-1px); }
+.search-submit:focus-visible { outline: 3px solid #b8bdff; outline-offset: 3px; }
+.search-suggestions {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 59px;
+    display: grid;
+    gap: 3px;
+    max-height: 330px;
+    overflow-y: auto;
+    padding: 5px;
+    background: #151a39;
+    border: 1px solid #555d8d;
+    border-radius: 10px;
+    box-shadow: 0 14px 35px rgba(3, 6, 23, .55);
+}
+.search-suggestions[hidden] { display: none; }
+.suggestion-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    color: #eef1ff;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    font: inherit;
+    cursor: pointer;
+}
+.suggestion-option:hover, .suggestion-option[aria-selected="true"] { background: #2b3264; }
+.suggestion-option strong { font-size: 14px; }
+.suggestion-option span { flex: 0 0 auto; color: #aeb7ff; font-size: 11px; }
+.suggestion-option:focus-visible { outline: 2px solid #ffe08a; outline-offset: -2px; }
+.suggestion-empty { padding: 10px 12px; color: #aeb5d7; font-size: 13px; }
+.catalog-search:focus-within .search-suggestions:not([hidden]) { display: grid; }
 .filter-list { display: flex; flex-wrap: wrap; gap: 9px; margin: 17px 0 13px; }
 .filter-chip {
     color: #cdd2ee;
@@ -33,6 +87,15 @@
 .object-type { color: #ffe08a; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
 .object-card h3 { color: #fff; font-size: 18px; margin: 5px 0 7px; }
 .object-card p { color: #bdc3e2; font-size: 13px; line-height: 1.75; }
+.object-card.is-highlighted { border-color: #ffe08a; box-shadow: 0 0 0 3px rgba(255, 224, 138, .18); }
+.guide-summary { color: #e2e5fb !important; font-size: 14px !important; font-weight: 650; }
+.guide-detail { margin-top: 13px; border-top: 1px solid rgba(185, 190, 255, .18); padding-top: 10px; }
+.guide-detail summary { color: #ffe08a; font-size: 12px; font-weight: 700; cursor: pointer; }
+.guide-detail summary:hover { color: #fff0c4; }
+.guide-detail p { margin-top: 10px; }
+.guide-source { display: inline-block; margin-top: 12px; color: #bfc7ff; font-size: 11px; line-height: 1.6; }
+.guide-source:hover { color: #fff; }
+.guide-detail summary:focus-visible, .guide-source:focus-visible { outline: 2px solid #ffe08a; outline-offset: 3px; }
 .empty-message { color: #c5c9e9; text-align: center; padding: 30px 12px 12px; }
 .empty-message[hidden] { display: none; }
 .astronomy-app .space-footer { margin-top: 22px; }
@@ -46,6 +109,7 @@
     .catalog-card { padding: 25px 21px; }
     .object-grid { grid-template-columns: 1fr; }
     .object-card { min-height: 0; }
+    .suggestion-option { align-items: flex-start; flex-direction: column; gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,262 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>宇宙クイズ</title>
+    <meta name="theme-color" content="#10142d">
+    <title>宇宙探査ミッション</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="quiz.css">
     <link rel="stylesheet" href="space.css">
+    <script src="quiz.js" defer></script>
 </head>
 <body>
-    <main class="container space-app">
-        <header class="header space-header">
+    <main class="container space-app mission-app">
+        <header class="header space-header mission-header">
             <div>
-                <p class="eyebrow">SPACE EXPLORER</p>
-                <h1><span aria-hidden="true">✦</span> 宇宙クイズ</h1>
-                <p class="header-caption">星や惑星、宇宙のふしぎを探検しよう</p>
-                <nav class="quiz-navigation" aria-label="宇宙メニュー">
+                <p class="eyebrow">SPACE EXPLORATION MISSION</p>
+                <h1><span aria-hidden="true">✦</span> 宇宙探査ミッション</h1>
+                <p class="header-caption">知識を集め、アイと宇宙船を復旧させよう。</p>
+                <nav class="quiz-navigation" aria-label="ページナビゲーション">
                     <a class="menu-return" href="/">← メニューに戻る</a>
-                    <a class="guide-link" href="astronomy.html">🔭 天体・星座・惑星を調べる <span aria-hidden="true">→</span></a>
+                    <a class="guide-link" href="astronomy.html">📖 宇宙図鑑を見る <span aria-hidden="true">→</span></a>
                 </nav>
             </div>
-            <div class="planet-art" aria-hidden="true">🪐</div>
+            <div class="planet-art" aria-hidden="true">🛰️</div>
         </header>
 
-        <section class="quiz-container space-card" aria-label="宇宙クイズ">
-            <!-- クイズ設定画面 -->
-            <div class="quiz-setup" id="quizSetup">
-                <p class="section-kicker">MISSION BRIEFING</p>
-                <h2>今日のミッション</h2>
-                <p class="intro-copy">出題数を選んで、宇宙の知識を試してみましょう。</p>
-
-                <div class="form-group">
-                    <label for="quizTitle">クイズのタイトル:</label>
-                    <input type="text" id="quizTitle" placeholder="例: 太陽系クイズ" value="宇宙クイズ">
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="questionCount">問題数:</label>
-                        <input type="number" id="questionCount" min="1" max="20" value="5">
-                    </div>
-                    
-                    <div class="form-group">
-                        <button class="btn space-btn" onclick="generateQuiz()">宇宙クイズを生成 <span aria-hidden="true">→</span></button>
-                    </div>
-                </div>
-                <p class="setup-note">問題ごとに正解を確認しながら進めます。</p>
-            </div>
-
-            <!-- クイズ実行画面 -->
-            <div class="quiz-playing" id="quizPlaying">
-                <div class="quiz-progress" id="quizProgress"></div>
-                <h2 id="quizTitleDisplay"></h2>
-                
-                <div class="question" id="currentQuestion"></div>
-                
-                <ul class="selections" id="selections"></ul>
-                
-                <div class="answer-feedback" id="answerFeedback"></div>
-                
-                <button class="btn space-btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">次の問題 <span aria-hidden="true">→</span></button>
-                <button class="btn space-btn" id="finishBtn" onclick="showResults()" style="display: none;">結果を見る <span aria-hidden="true">✦</span></button>
-            </div>
-
-            <!-- 結果画面 -->
-            <div class="quiz-results" id="quizResults">
-                <div class="result-icon" aria-hidden="true">🌠</div>
-                <p class="section-kicker">MISSION COMPLETE</p>
-                <h2>ミッション完了！</h2>
-                <div class="score" id="finalScore"></div>
-                <button class="btn space-btn" onclick="restartQuiz()">もう一度挑戦する <span aria-hidden="true">↻</span></button>
-            </div>
+        <section class="story-card" aria-labelledby="storyTitle">
+            <p class="section-kicker">MISSION LOG 01</p>
+            <h2 id="storyTitle">隕石衝突。探査船に損傷あり</h2>
+            <p>あなたは宇宙探査チームの一員です。隕石との衝突で宇宙船とAIロボット「アイ」が破損しました。まずアイを直し、船内を検査してもらいましょう。</p>
         </section>
 
-        <div class="status" id="status">出発準備完了</div>
-        <div class="loading" id="loading">宇宙クイズを生成中...</div>
-        <footer class="space-footer"><span aria-hidden="true">✧</span> YOUR JOURNEY THROUGH THE UNIVERSE <span aria-hidden="true">✧</span></footer>
+        <section class="quiz-container space-card" aria-label="宇宙探査ミッション">
+            <div class="global-inventory" aria-live="polite">
+                <span class="inventory-heading">所持材料</span>
+                <span id="globalInventory"></span>
+            </div>
+
+            <section class="game-screen" id="mainScreen" aria-labelledby="mainTitle">
+                <p class="section-kicker">MISSION SELECT</p>
+                <h2 id="mainTitle">どちらを調べますか？</h2>
+                <p class="intro-copy">アイを修理すると、宇宙船のミッションが解放されます。</p>
+                <div class="mission-choice-grid">
+                    <button class="mission-choice" id="aiModeButton" type="button" data-action="enter-mode" data-mode="ai">
+                        <span class="choice-icon" aria-hidden="true">🤖</span>
+                        <span class="choice-kicker">STAGE 1</span>
+                        <strong>アイ</strong>
+                        <span class="choice-description" id="aiCardStatus">アイを修理する</span>
+                        <span class="choice-progress" id="aiProgress"></span>
+                    </button>
+                    <button class="mission-choice is-locked" id="shipModeButton" type="button" data-action="enter-mode" data-mode="ship" disabled aria-describedby="shipLockMessage">
+                        <span class="choice-icon" aria-hidden="true">🚀</span>
+                        <span class="choice-kicker">STAGE 2</span>
+                        <strong>宇宙船</strong>
+                        <span class="choice-description">船内を検査して損傷を修理する</span>
+                        <span class="choice-progress" id="shipProgress"></span>
+                    </button>
+                </div>
+                <p class="locked-note" id="shipLockMessage">アイを修理すると選べるようになります。</p>
+            </section>
+
+            <section class="game-screen" id="hubScreen" aria-labelledby="hubTitle" hidden>
+                <button class="text-button back-button" type="button" data-action="main-menu">← ミッション選択へ</button>
+                <p class="section-kicker" id="hubKicker">MISSION CONTROL</p>
+                <h2 id="hubTitle"></h2>
+                <p class="intro-copy" id="hubDescription"></p>
+                <div class="hub-actions">
+                    <button class="action-card" type="button" data-action="difficulty">
+                        <span class="choice-icon" aria-hidden="true">🧠</span>
+                        <strong>クイズで材料を集める</strong>
+                        <span>10問に挑戦。正解すると材料を獲得します。</span>
+                    </button>
+                    <button class="action-card" type="button" data-action="repair-select">
+                        <span class="choice-icon" aria-hidden="true">🛠️</span>
+                        <strong id="repairActionLabel">修理する</strong>
+                        <span id="repairActionDescription">修理箇所と作成所を選びます。</span>
+                    </button>
+                </div>
+                <div class="drop-rate-panel">
+                    <h3>正解時の材料入手確率</h3>
+                    <p id="modeDropRates"></p>
+                </div>
+            </section>
+
+            <section class="game-screen" id="difficultyScreen" aria-labelledby="difficultyTitle" hidden>
+                <button class="text-button back-button" type="button" data-action="mode-hub">← 戻る</button>
+                <p class="section-kicker">CHOOSE DIFFICULTY</p>
+                <h2 id="difficultyTitle">難易度を選択</h2>
+                <p class="intro-copy">クイズは10問です。正解すると、選んだ難易度に応じた材料が手に入ります。</p>
+                <div class="difficulty-grid" id="difficultyChoices"></div>
+            </section>
+
+            <section class="game-screen" id="loadingScreen" aria-live="polite" hidden>
+                <div class="loading-orbit" aria-hidden="true">✦</div>
+                <p class="section-kicker">MISSION PREPARATION</p>
+                <h2>アイが問題を準備しています...</h2>
+                <p class="intro-copy">過去に出た問題を避けて、新しい問題を選んでいます。</p>
+            </section>
+
+            <section class="game-screen" id="quizScreen" aria-labelledby="quizTitleDisplay" hidden>
+                <div class="playing-topline">
+                    <button class="text-button" type="button" data-action="confirm-quit">← 中断して戻る</button>
+                    <div class="quiz-progress" id="quizProgress" aria-live="polite"></div>
+                </div>
+                <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+                <p class="section-kicker" id="quizModeLabel"></p>
+                <h2 id="quizTitleDisplay"></h2>
+                <div class="question" id="currentQuestion"></div>
+                <div class="selections" id="selections"></div>
+                <div class="answer-feedback" id="answerFeedback" aria-live="polite" hidden></div>
+                <div class="question-actions">
+                    <button class="btn space-btn" id="nextBtn" type="button" data-action="next-question" hidden>次の問題 <span aria-hidden="true">→</span></button>
+                    <button class="btn space-btn" id="finishBtn" type="button" data-action="show-results" hidden>結果を見る <span aria-hidden="true">✦</span></button>
+                </div>
+            </section>
+
+            <section class="game-screen quiz-results" id="resultsScreen" aria-labelledby="resultsTitle" hidden>
+                <div class="result-icon" aria-hidden="true">🌠</div>
+                <p class="section-kicker">QUIZ COMPLETE</p>
+                <h2 id="resultsTitle">クイズ終了</h2>
+                <div class="score" id="finalScore"></div>
+                <p class="result-message" id="resultMessage"></p>
+                <div class="reward-summary">
+                    <h3>今回獲得した材料</h3>
+                    <div id="runMaterials"></div>
+                </div>
+                <div class="reward-summary inventory-after">
+                    <h3>現在の所持数</h3>
+                    <div id="inventoryAfterQuiz"></div>
+                </div>
+                <div class="result-actions">
+                    <button class="btn space-btn" type="button" data-action="repeat-quiz">同じ難易度でもう一度 <span aria-hidden="true">↻</span></button>
+                    <button class="text-button" type="button" data-action="mode-hub">メニューに戻る</button>
+                </div>
+            </section>
+
+            <section class="game-screen" id="repairScreen" aria-labelledby="repairTitle" hidden>
+                <button class="text-button back-button" type="button" data-action="mode-hub">← メニューに戻る</button>
+                <p class="section-kicker">REPAIR BAY</p>
+                <h2 id="repairTitle">修理する箇所を選ぶ</h2>
+                <p class="intro-copy" id="repairIntro"></p>
+                <div class="repair-target-grid" id="repairTargets"></div>
+            </section>
+
+            <section class="game-screen" id="workshopScreen" aria-labelledby="workshopTitle" hidden>
+                <button class="text-button back-button" type="button" data-action="repair-select">← 修理箇所へ戻る</button>
+                <p class="section-kicker">FABRICATION BAY</p>
+                <h2 id="workshopTitle">作成所</h2>
+                <p class="intro-copy" id="workshopIntro"></p>
+                <div class="recipe-card">
+                    <h3 id="recipeName"></h3>
+                    <p id="recipeDescription"></p>
+                    <div class="recipe-materials" id="recipeMaterials"></div>
+                    <p class="craft-status" id="craftStatus" aria-live="polite"></p>
+                    <div class="workshop-actions">
+                        <button class="btn space-btn" id="craftButton" type="button" data-action="craft-equipment">機材を合成する</button>
+                        <button class="btn space-btn" id="useEquipmentButton" type="button" data-action="use-equipment" hidden>機材を使って修理する <span aria-hidden="true">→</span></button>
+                        <button class="text-button" type="button" data-action="quiz-from-workshop">クイズで材料を集める</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <div class="status" id="status" role="status" aria-live="polite">ミッション開始を待っています。</div>
+        <footer class="space-footer"><span aria-hidden="true">✧</span> REPAIR THE SHIP. KEEP EXPLORING. <span aria-hidden="true">✧</span></footer>
     </main>
-
-    <script>
-        let quizData = [];
-        let currentQuestionIndex = 0;
-        let score = 0;
-        let selectedAnswer = null;
-        let hasAnswered = false;
-
-        // 初期化
-        document.addEventListener('DOMContentLoaded', function() {
-            updateStatus();
-        });
-
-        // ステータス更新
-        function updateStatus() {
-            const statusEl = document.getElementById('status');
-            statusEl.textContent = '宇宙への出発準備完了';
-        }
-
-        // クイズ生成
-        async function generateQuiz() {
-            const title = document.getElementById('quizTitle').value.trim();
-            const count = Number(document.getElementById('questionCount').value);
-
-            if (!title || !Number.isInteger(count) || count < 1 || count > 20) {
-                alert('タイトルと、1〜20の整数の問題数を入力してください。');
-                return;
-            }
-
-            document.getElementById('loading').classList.add('show');
-
-            try {
-                const response = await fetch('/api/', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        title: title,
-                        count: count
-                    })
-                });
-
-                if (!response.ok) {
-                    const error = await response.json().catch(() => ({}));
-                    throw new Error(error.error || `サーバーエラー (HTTP ${response.status})`);
-                }
-
-                const data = await response.json();
-                quizData = data.data;
-
-                if (!Array.isArray(quizData) || quizData.length === 0) {
-                    throw new Error('Invalid quiz data format');
-                }
-
-                currentQuestionIndex = 0;
-                score = 0;
-                document.getElementById('quizTitleDisplay').textContent = data.title;
-                startQuiz();
-                
-            } catch (error) {
-                console.error('Error:', error);
-                alert('クイズの生成に失敗しました: ' + error.message);
-            } finally {
-                document.getElementById('loading').classList.remove('show');
-            }
-        }
-
-        // クイズ開始
-        function startQuiz() {
-            document.getElementById('quizSetup').style.display = 'none';
-            document.getElementById('quizPlaying').style.display = 'block';
-            document.getElementById('quizResults').style.display = 'none';
-            showQuestion();
-        }
-
-        // 問題表示
-        function showQuestion() {
-            if (currentQuestionIndex >= quizData.length) {
-                showResults();
-                return;
-            }
-
-            const question = quizData[currentQuestionIndex];
-            hasAnswered = false;
-            selectedAnswer = null;
-
-            document.getElementById('quizProgress').textContent = 
-                `問題 ${currentQuestionIndex + 1} / ${quizData.length}`;
-            
-            document.getElementById('currentQuestion').textContent = question.question;
-            
-            const selectionsEl = document.getElementById('selections');
-            selectionsEl.innerHTML = '';
-            
-            question.selections.forEach((selection, index) => {
-                const li = document.createElement('li');
-                li.className = 'selection-item';
-                li.textContent = selection;
-                li.onclick = () => selectAnswer(index);
-                selectionsEl.appendChild(li);
-            });
-
-            document.getElementById('answerFeedback').style.display = 'none';
-            document.getElementById('nextBtn').style.display = 'none';
-            document.getElementById('finishBtn').style.display = 'none';
-        }
-
-        // 答え選択
-        function selectAnswer(index) {
-            if (hasAnswered) return;
-
-            selectedAnswer = index;
-            hasAnswered = true;
-
-            const question = quizData[currentQuestionIndex];
-            const correctAnswer = question.answer;
-            const isCorrect = selectedAnswer === correctAnswer;
-
-            if (isCorrect) {
-                score++;
-            }
-
-            const selectionItems = document.querySelectorAll('.selection-item');
-            selectionItems.forEach((item, i) => {
-                item.onclick = null;
-                if (i === correctAnswer) {
-                    item.classList.add('correct');
-                } else if (i === selectedAnswer && !isCorrect) {
-                    item.classList.add('incorrect');
-                }
-            });
-
-            const feedback = document.getElementById('answerFeedback');
-            feedback.style.display = 'block';
-            const resultLabel = document.createElement('strong');
-            if (isCorrect) {
-                feedback.className = 'answer-feedback correct';
-                resultLabel.textContent = '正解！';
-            } else {
-                feedback.className = 'answer-feedback incorrect';
-                resultLabel.textContent = `不正解。正解は「${question.selections[correctAnswer]}」です。`;
-            }
-            feedback.replaceChildren(resultLabel);
-
-            if (question.explanation) {
-                const explanation = document.createElement('span');
-                explanation.textContent = question.explanation;
-                feedback.appendChild(explanation);
-            }
-
-            if (currentQuestionIndex < quizData.length - 1) {
-                document.getElementById('nextBtn').style.display = 'inline-block';
-            } else {
-                document.getElementById('finishBtn').style.display = 'inline-block';
-            }
-        }
-
-        // 次の問題
-        function nextQuestion() {
-            currentQuestionIndex++;
-            showQuestion();
-        }
-
-        // 結果表示
-        function showResults() {
-            document.getElementById('quizPlaying').style.display = 'none';
-            document.getElementById('quizResults').style.display = 'block';
-            
-            const percentage = Math.round((score / quizData.length) * 100);
-            document.getElementById('finalScore').textContent = 
-                `${score} / ${quizData.length} 問正解 (${percentage}%)`;
-        }
-
-        // クイズリスタート
-        function restartQuiz() {
-            document.getElementById('quizResults').style.display = 'none';
-            document.getElementById('quizSetup').style.display = 'block';
-            quizData = [];
-            currentQuestionIndex = 0;
-            score = 0;
-        }
-    </script>
 </body>
 </html>
